@@ -8,7 +8,7 @@
 _Skeleton — sections below are planned, not all written yet._ Migrated
 from the wiki's own `User-Guide` page (previously hand-maintained there
 directly) — this file is now the source; the wiki page regenerates from
-it. See [`documentation-process.md`](documentation-process.md).
+it. See [`documentation-process.md`](Documentation-Process).
 
 ## Searching for cards
 

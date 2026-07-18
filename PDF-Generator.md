@@ -34,7 +34,7 @@ its own entry below for what that leaves unverified.
 3. **PDF card images never rendered at all** (both preview and the actual
    download — only cut lines showed), because `pdfImage.ts` routed
    thumbnail-quality previews through `getBucketImageURL`, and no image CDN
-   was configured for this fork at all. See [[image-cdn.md]].
+   was configured for this fork at all. See [Image-CDN](Image-CDN).
 4. **Silent blank-card data loss on a failed image fetch, both in the live
    preview and the actual download** (frontend-polish package item 1/5,
    2026-07-17). `@react-pdf/renderer`'s `<Image>` fetches its `src` URL
@@ -70,7 +70,7 @@ its own entry below for what that leaves unverified.
 
 ## Thumbnail + full-resolution image fetching (bucket → worker fallback)
 
-See [[image-cdn.md]]'s "What it does" section for the R2 bucket/Worker
+See [Image-CDN](Image-CDN)'s "What it does" section for the R2 bucket/Worker
 split. `pdfImage.ts` tries the R2 bucket first for small/large tiers,
 falling back to the Worker on a miss; full-resolution always goes through
 the Worker, matching upstream. As of the bug-4 fix above, **both legs are a
@@ -134,9 +134,9 @@ checklist item in the frontend-polish PR) pending a live-backend check.
 Upstream PR #463 (lazy WASM load fix) is open; #464 (canvas preview) and
 #466 (thumbnail routing) were closed after the maintainer said the existing
 upstream behavior is deliberate design for their codebase, not a bug — see
-[[../infrastructure.md]] for PR status details. Don't "fix" this fork's PDF
+[Infrastructure](Infrastructure) for PR status details. Don't "fix" this fork's PDF
 tab implementation to match upstream's on those two points; both are
 correct for their own codebase.
 
-See also [[google-drive-connect.md]] for the separate "Save PDF directly to
+See also [Google-Drive-Connect](Google-Drive-Connect) for the separate "Save PDF directly to
 Google Drive" upload feature on this same tab.

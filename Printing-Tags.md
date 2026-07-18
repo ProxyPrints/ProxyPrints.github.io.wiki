@@ -13,7 +13,7 @@ rewritten from a linear changelog into this reference.
 **Stage 8 onward (local/zero-API-cost printing-ID backfill, a.k.a. the
 "catalog-completion" package) is still in active development and not yet
 migrated into this file** — for its current status, architecture, and
-known gaps, see [[catalog-completion-plan.md]] (that file is the live
+known gaps, see [Catalog-Completion-Plan](Catalog-Completion-Plan) (that file is the live
 source of truth for it) and this file's own tail section below the "Stage
 8" heading, kept as-is until that work reaches a hold.
 
@@ -70,7 +70,7 @@ printings, artists, tags, and moderation from one screen.
 - **No-match reason tags**: six `Tag` rows (`custom-art`, `altered-frame`,
   `upscaled`, `ai-art`, `no-collector-line`, `non-english`) seeded by
   `manage.py seed_no_match_reason_tags` (a management command, **not** a
-  migration — see [[../lessons.md]]'s data-migration-vs-command-seeding
+  migration — see [Lessons](Lessons)'s data-migration-vs-command-seeding
   entry). **These exact strings are a federation interchange contract**
   (other instances consuming our vote export expect them) — renaming any
   of them is a breaking change. Deliberately a separate taxonomy from
@@ -100,7 +100,7 @@ printings, artists, tags, and moderation from one screen.
   docstring. Production run: 28,112 votes written, 0/28,112 later
   resolved a card on their own (human-backed gate verified at scale).
 - **Moderation layer**: builds on the same consensus system — see
-  [[moderation.md]] for the sensitive-tag taxonomy, privileged-approval
+  [Moderation](Moderation) for the sensitive-tag taxonomy, privileged-approval
   gate, and its own Reports/Drives review surface.
 - **Unified question feed**: `GET 2/questionFeed/` replaces the old
   printing/artist/tag/moderation tab switcher with one typed, prioritized
@@ -202,7 +202,7 @@ printings, artists, tags, and moderation from one screen.
   lookup, built off the already-cached tags query (no new fetch per
   consumer).
 - Candidate buttons carry the card DOM API's data attributes — see
-  [[card-dom-api.md]].
+  [Card-DOM-API](Card-DOM-API).
 - **Confirmation-flow UX pass** (frontend-polish package, PR-A,
   2026-07-17), presentation/interaction only — none of it touches
   `question_feed.py` or tier ordering:
@@ -311,7 +311,7 @@ printings, artists, tags, and moderation from one screen.
   `ReportsPanel.tsx`) is untouched — `voteSurface` stays `undefined`
   there, not a guessed value.
 
-## Key files (Stages 1–7; Stage 8+ files are in [[catalog-completion-plan.md]])
+## Key files (Stages 1–7; Stage 8+ files are in [Catalog-Completion-Plan](Catalog-Completion-Plan))
 
 - Backend: `cardpicker/printing_consensus.py`,
   `cardpicker/printing_metadata_import.py`,
@@ -350,16 +350,16 @@ printings, artists, tags, and moderation from one screen.
 - Ranked-union v1 has a known starvation property (see above);
   interleaved/weighted scheduling is a future v2, not built.
 - Stage 8+ (local printing-ID backfill / catalog-completion) gaps: see
-  [[catalog-completion-plan.md]].
+  [Catalog-Completion-Plan](Catalog-Completion-Plan).
 
 ## Related docs
 
-- [[moderation.md]] — sensitive-tag moderation layer
-- [[card-dom-api.md]] — printing-candidate DOM attribute wiring
-- [[catalog-completion-plan.md]] — Stage 8+ (active development)
+- [Moderation](Moderation) — sensitive-tag moderation layer
+- [Card-DOM-API](Card-DOM-API) — printing-candidate DOM attribute wiring
+- [Catalog-Completion-Plan](Catalog-Completion-Plan) — Stage 8+ (active development)
 - `../upstreaming/vote-system.md` — upstream cherry-pick manifest
 - `../federation-v1.md` — federation verdict exchange format
-- [[../lessons.md]] — sticky/overflow CSS, testid collisions, cyclic-
+- [Lessons](Lessons) — sticky/overflow CSS, testid collisions, cyclic-
   animation sampling, and data-migration-vs-command-seeding gotchas
   surfaced while building this
 
@@ -1551,7 +1551,7 @@ implied by this OCR fix and was not built.
   is still at the placeholder `0`.
 - Client-side (Orama) search has no Stage 3 parity — see above.
 - Upstreaming this feature is deprioritized — see
-  [[../infrastructure.md]]'s Upstreaming section.
+  [Infrastructure](Infrastructure)'s Upstreaming section.
 - Tier-1 `confirm_suggestion` volume (28,112) is confirmed via a direct
   live query, not the _live-usage_ starvation impact - whether it actually
   swamps tiers 2-4 in practice (vs. just in raw candidate-set size) is a
@@ -2040,7 +2040,7 @@ matching (computed and tested, not yet consumed - see above).
 ## Iteration safety: run_id, purge, staleness guard (2026-07-16)
 
 Full design/build detail lives in
-[`docs/features/catalog-completion-plan.md`](catalog-completion-plan.md)'s Part 1 - this section
+[`docs/features/catalog-completion-plan.md`](Catalog-Completion-Plan)'s Part 1 - this section
 is the pointer from the pilot's own doc, stating the complete safety-property set this module
 now guarantees, since Part 1 completes it rather than replacing anything below.
 
@@ -2096,7 +2096,7 @@ broke, not that the purge did anything wrong.
 every invocation of this pilot before 2026-07-16 15:39 UTC. Any `run_id` value identifies the
 **post-crash cohort** - stamped, individually purgeable, `PilotRunLedger`-tracked, from that
 timestamp onward. The dividing line is that specific crash, not a "run completes naturally, then
-stamping begins" boundary - see [[../troubleshooting.md]]'s "Entrypoint + migrate composition
+stamping begins" boundary - see [Troubleshooting](Troubleshooting)'s "Entrypoint + migrate composition
 traps" entry for what happened and why. Properties 1/2 above were never conditional on `run_id`
 existing, so the crash changed nothing about correctness, only when stamping started - a
 strictly better state than waiting for a natural completion that was never guaranteed to arrive

@@ -6,7 +6,7 @@
 # Moderation layer (stage 1)
 
 Sensitive-content moderation built ON the shipped vote-consensus system
-([[printing-tags.md]]) — extended, not forked. Four pieces: Discord-authenticated
+([Printing-Tags](Printing-Tags)) — extended, not forked. Four pieces: Discord-authenticated
 moderators, a sensitive-tag class whose resolution requires a privileged
 co-sign, a card report button feeding an audit trail, and a moderator-only
 approval queue. One deliberately small consequence: cards resolved as NSFW
@@ -41,7 +41,7 @@ authority and granting/revoking is one Discord role assignment. The portable
 identity is the Discord user id, which allauth already stores in
 `SocialAccount.uid` — no schema work needed when that lands. Note the
 complementary path: cross-instance moderation _effects_ travel via federated
-verdict exchange ([[../federation-v1.md]], v1.1), which needs no cross-instance
+verdict exchange ([Federation-v1](Federation-v1), v1.1), which needs no cross-instance
 logins at all.
 
 ## Auth (django-allauth + Discord)
@@ -122,7 +122,7 @@ and need nothing.
 
 `Tag.moderation_class` (`standard` | `sensitive`, default standard).
 `manage.py seed_sensitive_tags` seeds four (command, not data migration —
-same rationale as the other taxonomies, see [[printing-tags.md]]):
+same rationale as the other taxonomies, see [Printing-Tags](Printing-Tags)):
 
 | name                | display name        | report reason |
 | ------------------- | ------------------- | ------------- |
@@ -259,7 +259,7 @@ for low-res / incorrect-info yet).
    OAuth/session var still needs a matching line added there).
 3. `pip install -r requirements.txt` (adds `django-allauth[socialaccount]`),
    rebuild/restart django + worker containers (and nginx — see the
-   stale-upstream gotcha in [[../infrastructure.md]]).
+   stale-upstream gotcha in [Infrastructure](Infrastructure)).
 4. `manage.py migrate` — cardpicker 0057–0059 (all additive) plus allauth's
    own `account`/`socialaccount` migrations. (If Django's checks ever demand
    the sites framework, add `django.contrib.sites` + `SITE_ID = 1` — not
@@ -274,7 +274,7 @@ for low-res / incorrect-info yet).
    page → whoami shows `moderator: true` → the Moderation tab appears → cast
    one Approve on a test pending pair and verify the card's tags + ES search
    update; reverse the test votes afterwards (the cast-verify-reverse
-   discipline from [[printing-tags.md]]). If this 404s, or Discord rejects
+   discipline from [Printing-Tags](Printing-Tags)). If this 404s, or Discord rejects
    the redirect, see "nginx routing and proxy headers for `/accounts/`"
    below before re-checking Discord portal config — both live bugs on the
    first production attempt were server-side plumbing, not Discord config.
@@ -338,7 +338,7 @@ documented here so the reasoning survives if either file is ever touched:
 - Discord guild-role sync for a federation-wide moderator roster (see "Who is
   a moderator").
 - Federation export/import of moderation verdicts is v1.1
-  ([[../federation-v1.md]]) — explicitly out of scope here.
+  ([Federation-v1](Federation-v1)) — explicitly out of scope here.
 - No consequences yet for resolved `low-res` / `incorrect-info`.
 - The rate limiter shares the existing single-gunicorn-worker in-process-cache
   caveat (documented as a code comment on `post_submit_printing_tag`,

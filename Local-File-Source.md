@@ -53,4 +53,4 @@ server's disk, as a `Source` type alongside Google Drive. `LocalFile` in
 17 new tests, fully self-contained against real `tmp_path` directories/
 files — no network or credentials needed, unlike `GoogleDrive`'s own tests
 (which hit a real external Drive folder and are part of the documented
-"2 Google Drive creds" known CI failures; see [[../infrastructure.md]]).
+"2 Google Drive creds" known CI failures; see [Infrastructure](Infrastructure)).

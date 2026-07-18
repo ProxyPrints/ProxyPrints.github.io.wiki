@@ -7,7 +7,7 @@
 
 Two separate "connect a source" features live under `Configure Sources`
 (`BackendConfig.tsx`), both client-side, end-user-facing (distinct from the
-backend `LOCAL_FILE` source type — see [[local-file-source.md]], which is a
+backend `LOCAL_FILE` source type — see [Local-File-Source](Local-File-Source), which is a
 catalog-admin feature):
 
 - **Google Drive** (`GoogleDriveBackendConfig.tsx`) — OAuth via
@@ -22,7 +22,7 @@ catalog-admin feature):
 on `NEXT_PUBLIC_GOOGLE_DRIVE_CLIENT_ID`/`NEXT_PUBLIC_GOOGLE_DRIVE_APP_ID`
 being non-empty at build time. `build-frontend.yml`/`web-ci.yml` passed
 these through from repo secrets, but neither is the actual production
-deployer — `deploy-frontend.yml` is (see [[../infrastructure.md]]) — and it
+deployer — `deploy-frontend.yml` is (see [Infrastructure](Infrastructure)) — and it
 never set these two env vars, so the section was silently absent from the
 live site in every browser. Fixed by adding both env vars to
 `deploy-frontend.yml`'s build step.

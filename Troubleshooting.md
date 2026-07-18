@@ -40,7 +40,7 @@ not just a local re-run — that CI is actually clean afterward.
 
 **Recurred 3 times**: Pillow via `cardpicker/models.py` (fixed by
 `9837a4cd`, follow-on real type errors fixed by `40e04d54`; documented
-[[lessons.md]]), numpy via `imagehash` (`24e7d293`), the hash-at-ingest
+[Lessons](Lessons)), numpy via `imagehash` (`24e7d293`), the hash-at-ingest
 import chain (`update_database → local_phash → imagehash/pytesseract`,
 `journal/2026-07-16-hash-at-ingest.md`).
 
@@ -63,7 +63,7 @@ runs and calls `reset_sequence(n, force=True)` both immediately (undo the
 peek's own increment) and again in teardown — zero net drift. Don't touch
 `conftest.py` or existing test files.
 
-**Recurred 3 times after being documented** ([[lessons.md]]) because each
+**Recurred 3 times after being documented** ([Lessons](Lessons)) because each
 new test file has to independently rediscover which factories count as
 "shared": deductive-backfill work (had to add `SourceFactory`/
 `CanonicalArtistFactory` to the list), and again in
@@ -109,7 +109,7 @@ existing `seed_default_tags`/`seed_no_match_reason_tags`/
 `seed_attribute_tags` pattern.
 
 **Recurred**: hit and documented once for `Tag` seeding
-([[lessons.md]]), and independently again the same day
+([Lessons](Lessons)), and independently again the same day
 (`journal/2026-07-14-tag-taxonomy-followup.md`) before the lesson had
 even been written down.
 
@@ -125,7 +125,7 @@ it a new internal IP; nginx keeps proxying to the old one.
 
 **Fix**: `sudo docker compose -f docker-compose.prod.yml restart nginx`
 after any command that recreates the `django` container. See
-[[infrastructure.md]]'s Docker/backend deploy section.
+[Infrastructure](Infrastructure)'s Docker/backend deploy section.
 
 ## TesseractNotFoundError / OCR tests fail without the real tesseract binary
 
@@ -138,7 +138,7 @@ stage, and CI test runners also lack the real binary.
 **Fix**: tesseract is now baked into the Dockerfile's shared builder
 stage — don't reach for a host-venv workaround. Tests mock tesseract
 directly rather than requiring the real binary in CI (`ddb6dce9`, "Fix
-CI: mock tesseract in tests"). See [[features/printing-tags.md]]'s build
+CI: mock tesseract in tests"). See [Printing-Tags](Printing-Tags)'s build
 history (`git log e4eb6cb3 -- docs/features/printing-tags.md`) for the
 full timeline if you need it.
 
@@ -155,7 +155,7 @@ patterns (backtick-adjacent underscores/asterisks in particular).
 **Fix**: reword the two known trip points (backtick-wrap the term, or use
 `**bold**` instead of `_italic_`/`*italic*`) rather than fight the
 formatter. Verify by re-running the hook and confirming zero further
-diff. See [[lessons.md]] for the specific patterns found so far.
+diff. See [Lessons](Lessons) for the specific patterns found so far.
 
 ## A Playwright test hangs on a stuck loading spinner / blank `src=""` image, and the same test passes in an isolated worktree
 
@@ -182,7 +182,7 @@ stop investigating.
 **Fix**: before concluding a test failure is a real regression, reproduce
 it in a **fresh, isolated `git worktree`** with its own newly-started dev
 server on a different port (the same technique used for before/after
-screenshots — see [[lessons.md]]'s worktree-dev-server-collision entry),
+screenshots — see [Lessons](Lessons)'s worktree-dev-server-collision entry),
 not just by editing files in place on the session's existing long-running
 server. If the isolated run passes, restart the main session's dev server
 (`kill` the old `next dev`/`next-server` PIDs, start fresh) rather than
@@ -233,7 +233,7 @@ this exhausts `max_connections` over a long run.
 **Fix**: (a) use the `transactional_db` fixture instead of `db` for any
 test that touches the DB from a worker thread — same fix as an existing
 `test_sources.py` precedent (`journal/2026-07-15-local-printing-id-pilot.md`). (b) hoist `ThreadPoolExecutor` construction to
-wrap the entire loop, not per-chunk — see [[features/printing-tags.md]]'s
+wrap the entire loop, not per-chunk — see [Printing-Tags](Printing-Tags)'s
 build history for the incident this was found in.
 
 ## Entrypoint + migrate composition traps (boot-time rescan, deploy/migrate fusion)
@@ -258,7 +258,7 @@ binding; content sync is scheduled (daily/weekly django-q jobs) plus a
 fresh-bootstrap-only guard (`eaece1fd`, #18). Hardened a week later with
 `restart: unless-stopped` on every service (`8b1ec5e5`) plus a systemd
 unit + verified reboot test (`ac6bb7e3`). See
-[[infrastructure.md]]'s "Startup vs. scheduled catalog sync" and
+[Infrastructure](Infrastructure)'s "Startup vs. scheduled catalog sync" and
 "Boot-time recovery" sections for current behavior.
 
 **Symptom 2 — a live long-running job crashes mid-query with `column ... does not exist` right after an unrelated deploy**: recreating the
@@ -352,7 +352,7 @@ the JSON Schema under `schemas/schemas/`.
 output isn't formatted, so an unformatted diff is mostly noise, not the
 real change.
 
-**Recurred 3+ times**: see [[features/printing-tags.md]]'s build history
+**Recurred 3+ times**: see [Printing-Tags](Printing-Tags)'s build history
 and `journal/2026-07-14-tag-taxonomy-followup.md`.
 
 ## Bulk fetch through image-cdn runs faster than the configured rate limit, zero 429s

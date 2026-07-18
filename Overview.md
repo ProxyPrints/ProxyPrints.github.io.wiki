@@ -34,42 +34,42 @@ it's hidden elsewhere.
    layered on it: printing tags, artist attribution, and general tags, each
    resolved from anonymous, machine, and moderator votes against
    source-weighted thresholds. See
-   [`features/printing-tags.md`](features/printing-tags.md) and
-   [`upstreaming/vote-system.md`](upstreaming/vote-system.md).
+   [`features/printing-tags.md`](Printing-Tags) and
+   [`upstreaming/vote-system.md`](Vote-System).
 2. **Identification pipeline** — the methodology for turning an ambiguous,
    self-reported card name into one specific printing: OCR, perceptual-hash
    clustering, deductive backfill, and fallback engines, each contributing
    weighted votes into the consensus system above. The formal write-up of
    _why_ this is sound (false-accept bound, prior-art comparison, soundness
-   mechanisms) is [`theory.md`](theory.md) — reviewed and approved by the
+   mechanisms) is [`theory.md`](Theory) — reviewed and approved by the
    owner, written for exactly this kind of external reader.
-   [`features/catalog-completion-plan.md`](features/catalog-completion-plan.md)
+   [`features/catalog-completion-plan.md`](Catalog-Completion-Plan)
    is the live, in-progress build log for this pipeline's current work.
 3. **Print tooling** — the deck-building editor, XML/PDF/decklist export,
    and the print-shop hand-off pages (NotMPC, PringlePrints) that turn a
    finished project into an actual order. See
-   [`features/pdf-generator.md`](features/pdf-generator.md),
-   [`features/print-export-page.md`](features/print-export-page.md),
-   [`features/google-drive-connect.md`](features/google-drive-connect.md),
-   [`features/image-cdn.md`](features/image-cdn.md).
+   [`features/pdf-generator.md`](PDF-Generator),
+   [`features/print-export-page.md`](Print-Export-Page),
+   [`features/google-drive-connect.md`](Google-Drive-Connect),
+   [`features/image-cdn.md`](Image-CDN).
 
 A fourth piece sits adjacent to all three rather than being its own system:
 moderation (Discord OAuth login, a `Moderators` group gating sensitive-tag
 approval and catalog cleanup) is built on top of the vote-consensus system
 above it, not separate from it — see
-[`features/moderation.md`](features/moderation.md).
+[`features/moderation.md`](Moderation).
 
 ## Where the formal methodology lives
 
-[`theory.md`](theory.md) is the single most load-bearing doc for
+[`theory.md`](Theory) is the single most load-bearing doc for
 understanding _why_ the identification pipeline's crowd- and
 machine-derived consensus can be trusted. It's written to stand alone, with
 minimal repo-internal jargon, specifically because it doubles as the
-technical annex for [`federation-v1.md`](federation-v1.md)'s cross-instance
+technical annex for [`federation-v1.md`](Federation-v1)'s cross-instance
 verdict-exchange pitch — the reason this page exists is that `theory.md` is
 the link handed to a reader with no other context on this fork.
 
 ## Everything else
 
-[`README.md`](README.md) indexes the rest of this directory by audience —
+[`README.md`](https://github.com/ProxyPrints/ProxyPrints.github.io/blob/master/docs/README.md) indexes the rest of this directory by audience —
 understanding the system, operating it, plans & proposals, and records.

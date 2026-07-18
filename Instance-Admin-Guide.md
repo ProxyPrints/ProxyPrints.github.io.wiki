@@ -16,7 +16,7 @@ operational detail changes faster than a wiki page should.
 Migrated from the wiki's own `Instance-Admin-Guide` page (previously
 hand-maintained there directly) — this file is now the source; the wiki
 page (kept at the same name/URL, so nothing that links to it breaks)
-regenerates from it. See [`documentation-process.md`](documentation-process.md).
+regenerates from it. See [`documentation-process.md`](Documentation-Process).
 
 ## Architecture
 

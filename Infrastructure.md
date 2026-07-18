@@ -50,7 +50,7 @@ API down. Actual content sync is scheduled work, not boot-time work:
   queryable.
 
 Entrypoint previously gated this behind `migrate --check`, the wrong
-proxy for "does content need rescanning" — see [[troubleshooting.md]]
+proxy for "does content need rescanning" — see [Troubleshooting](Troubleshooting)
 ("Boot-time migration triggers a multi-minute rescan") for the incident
 this fixed and its follow-on hardening. Fixed by `eaece1fd` (#18,
 2026-07-14).
@@ -66,7 +66,7 @@ this fixed and its follow-on hardening. Fixed by `eaece1fd` (#18,
   last one is the one that actually mattered: `.claude/worktrees/` is a
   **hidden** top-level directory, invisible to a plain `du -sh repo/*` sanity
   check, and was carrying a full `frontend/node_modules` per worktree
-  (~1GB each). See [[lessons.md]] for the general `du` gotcha. Net effect: a
+  (~1GB each). See [Lessons](Lessons) for the general `du` gotcha. Net effect: a
   rebuild that previously spent 25+ minutes uploading a ~2GB context now
   uploads single-digit megabytes and finishes in ~5 minutes.
 - Postgres/ES: `docker-compose.yml` (dev, base file) publishes
@@ -85,7 +85,7 @@ this fixed and its follow-on hardening. Fixed by `eaece1fd` (#18,
   access silently disappears.
 - **After `docker compose up -d django worker` (or any command that
   recreates the `django` container), also restart `nginx`** — see
-  [[troubleshooting.md]] ("nginx 502s everything after a django container
+  [Troubleshooting](Troubleshooting) ("nginx 502s everything after a django container
   restart") for the mechanism and exact fix.
 
 ### Boot-time recovery
@@ -108,7 +108,7 @@ Never commit: `docker/.env` (holds `DJANGO_SECRET_KEY`, referenced as
 secrets (not local files) additionally include `CLOUDFLARE_API_TOKEN`,
 `CLOUDFLARE_ACCOUNT_ID`, three `IMAGE_CDN_GOOGLE_*` secrets, and
 `NEXT_PUBLIC_GOOGLE_DRIVE_CLIENT_ID`/`APP_ID` — see
-[[features/google-drive-connect.md]] and [[features/image-cdn.md]].
+[Google-Drive-Connect](Google-Drive-Connect) and [Image-CDN](Image-CDN).
 
 Git credentials are per-repo isolated: this repo's push/fetch uses a
 fine-grained PAT in `~/.git-credentials-proxyprints`, wired via this repo's
@@ -268,7 +268,7 @@ PRs without checking in first.
 An extraction manifest for one specific feature (the printing/artist/tag
 weighted-vote system) lives at `docs/upstreaming/vote-system.md` — a
 commit-by-commit cherry-pick classification for whoever eventually cuts
-that upstream branch. See [[features/printing-tags.md]].
+that upstream branch. See [Printing-Tags](Printing-Tags).
 
 ## History rewrite: drives.csv scrubbed from git
 

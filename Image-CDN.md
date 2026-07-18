@@ -69,7 +69,7 @@ otherwise be direct Google Drive image URLs.
 - Fixed a real CORS bug: small/large GET responses had no
   `Access-Control-Allow-Origin` header at all, only the OPTIONS preflight
   did. Confirmed this also affects chilli-axe's live CDN, not fork-specific
-  — upstreamed as PR #465 (currently open; see [[../infrastructure.md]]).
+  — upstreamed as PR #465 (currently open; see [Infrastructure](Infrastructure)).
 - The Worker was originally reachable only at its bare `*.workers.dev`
   subdomain — bare Workers subdomains get generically flagged by some
   ad-block/privacy lists (heavily abused for ad-tech on Cloudflare's shared

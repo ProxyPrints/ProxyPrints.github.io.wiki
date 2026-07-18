@@ -10,9 +10,11 @@
 _Understanding the system_
 
 - [Overview](Overview)
+- [Documentation-Process](Documentation-Process)
 - [Theory](Theory)
 - [Federation-v1](Federation-v1)
 - [Vote-System](Vote-System)
+- [Upstream-Wiki-Drift](Upstream-Wiki-Drift)
 - [Printing-Tags](Printing-Tags)
 - [Catalog-Completion-Plan](Catalog-Completion-Plan)
 - [Moderation](Moderation)
