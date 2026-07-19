@@ -6,7 +6,7 @@
 # Extraction manifest: the vote system (printing / artist / tag consensus)
 
 **Historical scope only, accurate through 2026-07-13** — see
-[`readiness-audit.md`](https://github.com/ProxyPrints/ProxyPrints.github.io/blob/master/docs/upstreaming/readiness-audit.md) for the current map of the
+[`readiness-audit.md`](Readiness-Audit) for the current map of the
 full fork-vs-upstream diff (this feature plus everything since).
 
 Companion to CLAUDE.md's "Upstreaming to chilli-axe/mpc-autofill" section,
