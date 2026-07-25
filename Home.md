@@ -36,6 +36,7 @@ maintained independently.
 - [Documentation-Process](Documentation-Process)
 - [Theory](Theory)
 - [Identification-Pipeline](Identification-Pipeline)
+- [Pipeline-Fidelity-Gate](Pipeline-Fidelity-Gate)
 - [Federation-v1](Federation-v1)
 - [Vote-System](Vote-System)
 - [Readiness-Audit](Readiness-Audit)

@@ -16,7 +16,7 @@ pipeline without the formal decoding model, see
 pipeline-fidelity gate (GitHub issue #154, internally task #151) that
 governs whether §7's Stage D chain is cleared to fire at full-catalog
 scale, see the canonical status page,
-[`pipeline-fidelity-gate.md`](https://github.com/ProxyPrints/ProxyPrints.github.io/blob/master/docs/pipeline-fidelity-gate.md) — this file
+[`pipeline-fidelity-gate.md`](Pipeline-Fidelity-Gate) — this file
 keeps the formal method and the pilot's own measured numbers, the gate's
 status/decisions live only on that page.
 
@@ -143,7 +143,7 @@ resolved by machine evidence alone.** (Corrected 2026-07-22 from a
 previously-stated 43,426 — an off-by-one against the live
 `CardPrintingTag` count for this `run_id`, unreconciled to any
 documented retraction; see
-[`pipeline-fidelity-gate.md`](https://github.com/ProxyPrints/ProxyPrints.github.io/blob/master/docs/pipeline-fidelity-gate.md) for the full
+[`pipeline-fidelity-gate.md`](Pipeline-Fidelity-Gate) for the full
 candidates-scanned/votes-cast/distinct-cards-voted breakdown, which are
 three different numbers, not one flattened figure.) This is not a
 sampled estimate; it is the literal count. It's a soundness property,
@@ -330,7 +330,7 @@ to a historical record that a human reviewer can still see and act on,
 but that can no longer itself move, reinforce, or protect a resolved
 outcome. See `cardpicker.vote_consensus.DEDUCTIVE_BACKFILL_ANONYMOUS_ID`
 and `resolve_vote_weight`'s own docstrings for the exact mechanism, and
-[`pipeline-fidelity-gate.md`](https://github.com/ProxyPrints/ProxyPrints.github.io/blob/master/docs/pipeline-fidelity-gate.md)'s §3 item 3 for
+[`pipeline-fidelity-gate.md`](Pipeline-Fidelity-Gate)'s §3 item 3 for
 how this relates to (and is distinct from) the separate, already-settled
 question of whether Stage D re-votes a card this same backfill cohort
 already touched.
@@ -638,7 +638,7 @@ suggestion-level product is unmeasured per-term, and the
 resolution-level 0 is measured only at write-run scale (0/8,925,
 0/43,425). The pipeline-fidelity gate's artifact-1 parity replay
 (GitHub issue #154; full numbers and the owner ruling:
-[`pipeline-fidelity-gate.md`](https://github.com/ProxyPrints/ProxyPrints.github.io/blob/master/docs/pipeline-fidelity-gate.md) §4) adds a
+[`pipeline-fidelity-gate.md`](Pipeline-Fidelity-Gate) §4) adds a
 third, larger, cross-pipeline data point, and speaks to `g₁`/`g₄`
 specifically rather than just re-confirming `g₅`.
 
@@ -708,7 +708,7 @@ its own derived pilot: the upcoming full-pool Stage D dry-run is the
 pilot of record, and its own statistics become the cited figures for
 any future soundness claim about this chain. Full detail and the fire
 sequence this basis change feeds into:
-[`pipeline-fidelity-gate.md`](https://github.com/ProxyPrints/ProxyPrints.github.io/blob/master/docs/pipeline-fidelity-gate.md) §8–§9.
+[`pipeline-fidelity-gate.md`](Pipeline-Fidelity-Gate) §8–§9.
 
 ### 7d. Full-catalog fire outcome (2026-07-23/24) — the soundness design empirically confirmed at scale
 
@@ -737,11 +737,11 @@ replay. A further finding from the same 2026-07-24 measurement: despite
 pairs checked by the closer, **zero cards resolved on artist** — every
 checked pair carries only a single machine vote, below the
 owner-ratified vote-weight resolution threshold (see
-[`pipeline-fidelity-gate.md`](https://github.com/ProxyPrints/ProxyPrints.github.io/blob/master/docs/pipeline-fidelity-gate.md) §14's
+[`pipeline-fidelity-gate.md`](Pipeline-Fidelity-Gate) §14's
 "Artist-consensus finding"). Full numbers, the write's DB-verification
 against the dry-run's prediction, and both `consensus_recompute`
 outcomes:
-[`pipeline-fidelity-gate.md`](https://github.com/ProxyPrints/ProxyPrints.github.io/blob/master/docs/pipeline-fidelity-gate.md) §14 and
+[`pipeline-fidelity-gate.md`](Pipeline-Fidelity-Gate) §14 and
 [`data/2026-07-23-pilot-write-and-recompute.md`](https://github.com/ProxyPrints/ProxyPrints.github.io/blob/master/docs/data/2026-07-23-pilot-write-and-recompute.md).
 Not a new calibrated `εᵢ` — a corroborating data point at the scale
 that matters most (full catalog, real writes), same as §7c's replay was
@@ -885,6 +885,11 @@ otherwise.
 
 ## 10. Streaming and continuous operation
 
+See [`identification-pipeline.md`'s FIG-1](Identification-Pipeline)
+for a diagram of every interception point a card can hit while moving
+through the mechanism this section describes — repo-internal jargon this
+file deliberately avoids, so the diagram lives there, not here.
+
 Stage E (`docs/proposals/stage-e-streaming.md`, GitHub issue #153) moves
 this pipeline from discrete batch runs to continuous, event-driven
 dispatch. The question this section answers: does anything above change
@@ -989,7 +994,7 @@ against the full-catalog run completed 2026-07-16/17
 (`run_id=20260716T193408-6613a1a6`, 165,980 candidates scanned, 43,425
 votes cast across 41,586 distinct cards, 26.2% invocation hit rate,
 0/43,425 gate verification — corrected 2026-07-22, see
-[`pipeline-fidelity-gate.md`](https://github.com/ProxyPrints/ProxyPrints.github.io/blob/master/docs/pipeline-fidelity-gate.md)) and the
+[`pipeline-fidelity-gate.md`](Pipeline-Fidelity-Gate)) and the
 pre-existing 300+300 validation and no-match autopsy numbers in
 `docs/features/printing-tags.md`. The §2a pair-count shortfall (both
 harvested-pair categories have an unexplained ~10-20% gap between
@@ -1019,7 +1024,7 @@ full-cohort empirical data point for the `g₁`/`g₄` discussion in
 new number. The owner accepted the underlying replay outcome
 2026-07-22 against the gate's soundness intent (373/41,586 unexplained
 divergences, 0/373 a wrong-printing vote); full numbers and the ruling
-live in [`pipeline-fidelity-gate.md`](https://github.com/ProxyPrints/ProxyPrints.github.io/blob/master/docs/pipeline-fidelity-gate.md) §4,
+live in [`pipeline-fidelity-gate.md`](Pipeline-Fidelity-Gate) §4,
 not duplicated here.
 
 **§7c amended 2026-07-23**: added the owner-ratified measurement-basis
@@ -1027,7 +1032,7 @@ change — the legacy-pilot comparison this subsection describes is now
 closed history, not a baseline to keep re-measuring against; the new
 system's own full-pool Stage D dry-run becomes the pilot/measurement of
 record going forward. Full detail:
-[`pipeline-fidelity-gate.md`](https://github.com/ProxyPrints/ProxyPrints.github.io/blob/master/docs/pipeline-fidelity-gate.md) §8–§9.
+[`pipeline-fidelity-gate.md`](Pipeline-Fidelity-Gate) §8–§9.
 
 **§7d added 2026-07-23**: the §9 fire sequence completed end to end the
 same day (pilot `--write` + `consensus_recompute --apply`) — folded in
@@ -1035,7 +1040,7 @@ as the soundness design's first full-catalog, real-write empirical
 confirmation: ~130k machine votes entered, the human-backed gate
 resolved exactly one additional card. Corroborating data, not a new
 calibrated number; full figures live in
-[`pipeline-fidelity-gate.md`](https://github.com/ProxyPrints/ProxyPrints.github.io/blob/master/docs/pipeline-fidelity-gate.md) §14, not
+[`pipeline-fidelity-gate.md`](Pipeline-Fidelity-Gate) §14, not
 duplicated here.
 
 **§4 amended 2026-07-23**: the owner-ratified deductive-backfill
@@ -1045,7 +1050,7 @@ weight) folded in as a further, narrower soundness tightening, with
 the live-audit basis numbers and the "image-derived + human evidence
 only" framing. Full mechanism:
 `cardpicker.vote_consensus.resolve_vote_weight`; full ruling:
-[`pipeline-fidelity-gate.md`](https://github.com/ProxyPrints/ProxyPrints.github.io/blob/master/docs/pipeline-fidelity-gate.md) §3 item 3.
+[`pipeline-fidelity-gate.md`](Pipeline-Fidelity-Gate) §3 item 3.
 
 **§10 added 2026-07-24** (Stage E Phase 1, `docs/proposals/stage-e-streaming.md`,
 itself still HOLD pending owner review of its own §3-§5): the argument

@@ -722,7 +722,7 @@ every write pass, the human-backed gate untouched, no new tags
 doc). HOLD for owner GO before any full-catalog fire, gated on
 real numbers, not projections — see each stage below and the
 pipeline-fidelity gate (GitHub issue #154, internally task #151, blocks
-Stage D's HOLD — see [pipeline-fidelity-gate.md](https://github.com/ProxyPrints/ProxyPrints.github.io/blob/master/docs/pipeline-fidelity-gate.md) for its current
+Stage D's HOLD — see [Pipeline-Fidelity-Gate](Pipeline-Fidelity-Gate) for its current
 status) for what "real" means here. **Deploy-freeze protocol** (task #156): while any
 run in this pipeline is active (its soak test or a full-catalog fire),
 the deploy/CI/push surface is frozen — see
@@ -2180,7 +2180,7 @@ status (artifact 2 done and NOT clean, artifact 1 pending), the two open
 owner decisions (the three MISSING constants, and the corrected
 parity-replay methodology), and the pilot/`ImageEvidence`-migration
 timing mismatch all live at
-[`../pipeline-fidelity-gate.md`](https://github.com/ProxyPrints/ProxyPrints.github.io/blob/master/docs/pipeline-fidelity-gate.md) — that
+[`../pipeline-fidelity-gate.md`](Pipeline-Fidelity-Gate) — that
 page is the single source of truth for this gate's status; this section
 keeps only the precondition definition above and the Stage D build
 detail below.
@@ -2732,11 +2732,11 @@ clean (no model change — every field these checks read already existed on
 
 **Pre-fire prep — the fallback channel calculator (built 2026-07-22,
 bundled ahead of the full-catalog fire per owner ruling; see
-[pipeline-fidelity-gate.md](https://github.com/ProxyPrints/ProxyPrints.github.io/blob/master/docs/pipeline-fidelity-gate.md) §3 for the gate context)**: code-only —
+[Pipeline-Fidelity-Gate](Pipeline-Fidelity-Gate) §3 for the gate context)**: code-only —
 does not run the full-catalog fire, the targeted re-extraction of issue
 #340's 373-card cohort, or any other prod extraction/write, both of which
 remain separate, owner-gated prod steps — see
-[pipeline-fidelity-gate.md](https://github.com/ProxyPrints/ProxyPrints.github.io/blob/master/docs/pipeline-fidelity-gate.md) §9 for the full gated fire sequence
+[Pipeline-Fidelity-Gate](Pipeline-Fidelity-Gate) §9 for the full gated fire sequence
 those steps sit in, ratified 2026-07-23. That sequence's step (c) is the
 first production run of this calculator, per its own docstring.
 
@@ -2960,7 +2960,7 @@ permits your users to be the compute."
   against the full-catalog run's real numbers (43,425 votes, 26.2%
   invocation hit rate, 0/43,425 gate — corrected 2026-07-22 from a
   previously-stated 43,426, see
-  [`pipeline-fidelity-gate.md`](https://github.com/ProxyPrints/ProxyPrints.github.io/blob/master/docs/pipeline-fidelity-gate.md)). Sequencing after backfill
+  [`pipeline-fidelity-gate.md`](Pipeline-Fidelity-Gate)). Sequencing after backfill
   completes: Part 3's volume check against real `content_phash` + the
   6,379 scan-logged frame-mismatches, then Part 4 HOLD #B, then Part 5
   HOLD #C.
@@ -3114,7 +3114,7 @@ permits your users to be the compute."
 
 This doc stops tracking forward-looking work as of the pipeline-fidelity
 gate firing end to end on 2026-07-23
-([`pipeline-fidelity-gate.md`](https://github.com/ProxyPrints/ProxyPrints.github.io/blob/master/docs/pipeline-fidelity-gate.md) §14). Per
+([`pipeline-fidelity-gate.md`](Pipeline-Fidelity-Gate) §14). Per
 the project's own convention, the roadmap now lives on the issue
 tracker, not here: see the **"Pipeline: post-harvest" milestone**
 (<https://github.com/ProxyPrints/ProxyPrints.github.io/milestone/5>)

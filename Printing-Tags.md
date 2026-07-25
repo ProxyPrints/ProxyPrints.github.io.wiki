@@ -92,7 +92,7 @@ printings, artists, tags, and moderation from one screen.
   deductive-name-backfill's 28,112 votes (`source=deduction`,
   `anonymous_id="deductive-backfill-v1"`) carry weight **0**, permanently,
   per the 2026-07-23 owner ruling (see [`theory.md`](Theory)'s
-  soundness section and [`pipeline-fidelity-gate.md`](https://github.com/ProxyPrints/ProxyPrints.github.io/blob/master/docs/pipeline-fidelity-gate.md)'s
+  soundness section and [`pipeline-fidelity-gate.md`](Pipeline-Fidelity-Gate)'s
   §3 item 3) — every other `deduction`/`ocr` vote is unaffected and still
   carries `PRINTING_TAG_MACHINE_WEIGHT`. `PRINTING_TAG_MIN_VOTES` compares against
   _summed weight_, not row count. A winning group also needs
